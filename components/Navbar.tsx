@@ -14,7 +14,6 @@ const Navbar: React.FC = () => {
     { name: "Anasayfa", path: "/" },
     { name: "Hizmetler", path: "#services" },
     { name: "Hakkımızda", path: "#about" },
-    { name: "Stüdyo", path: "#contact" },
      { name: "Projeler", path: "#contact" },
        { name: "İletişim", path: "#contact" }
   ];
@@ -105,8 +104,8 @@ const Navbar: React.FC = () => {
               onMouseMove={(e) => handleMagnetic(e, 0.3)}
               onMouseLeave={resetMagnetic}
               className={`
-                relative flex items-center justify-center font-black tracking-widest uppercase transition-all duration-500 rounded-full group overflow-hidden
-                ${isScrolled ? 'bg-blue-600 text-white text-[9px] px-6 py-3' : 'bg-black text-white text-[10px] px-8 py-3.5 shadow-xl'}
+                relative flex items-center justify-center font-black tracking-widest uppercase transition-all duration-500 rounded-full group overflow-hidden max-sm:hidden
+                ${isScrolled ? 'bg-blue-600 text-white text-[9px] px-6 py-3' : 'bg-black text-white text-[10px] px-5 py-3.5 shadow-xl'}
               `}
             >
               <span className="relative z-10">İLETİŞİME GEÇ</span>

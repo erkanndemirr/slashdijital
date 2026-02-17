@@ -78,7 +78,7 @@ const About: React.FC = () => {
 Kullanıcının hissettiğini, markanın anlatmak istediğini ve teknolojinin sınırlarını aynı potada eritiriz.
 Kısacası
 Biz, işinizi dijitale taşıyan değil
-dijitali işinizin kalbine yerleştiren bir yazılım ofisiyiz.
+dijitali işinizin kalbine yerleştiren bir yazılım şirketiyiz.
             </p>
           </div>
 

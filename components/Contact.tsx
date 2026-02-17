@@ -63,7 +63,7 @@ const Contact: React.FC = () => {
                 href="mailto:hello@yazilim.ofisi" 
                 className="text-3xl lg:text-6xl font-medium tracking-tighter text-[#050505] group-hover:text-blue-600 transition-colors block break-words"
              >
-                hello@yazilimofisi.tech
+                merhaba@slashdijital.com
              </a>
            </Magnetic>
             
@@ -102,7 +102,7 @@ const Contact: React.FC = () => {
                     <Image src='/slash.png' alt='logo' width={200} height={200}/>
            </div>
            <div className="text-[9px] font-bold tracking-[0.4em] text-black/20 uppercase">
-             © 2026 Crafted by yazilimofisi.tech
+             © 2026 Crafted by slashdijital.com
            </div>
            <button 
              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

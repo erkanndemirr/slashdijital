@@ -7,19 +7,19 @@ const projects = [
     title: "Web uygulamaları",
     type: "Architecture / Web",
     year: "2024",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000",
+    image: "/2.png",
   },
   {
     title: "Mobil Uygulamalar",
     type: "Branding / Identity",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000",
+    year: "2026",
+    image: "/4.png",
   },
   {
     title: "Masaüstü Yazılımlar",
     type: "Development",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000",
+    year: "2025",
+    image: "/3.png",
   }
 
 ];
