@@ -2,197 +2,477 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
+type PillarKey = 'web' | 'mobile' | 'custom';
+
+const PILLARS: Record<
+  PillarKey,
+  {
+    tag: string;
+    headline: string;
+    summary: string;
+    speedScore: string;
+    pipeline: { step: string; detail: string; status: string }[];
+    chips: string[];
+  }
+> = {
+  web: {
+    tag: 'WEB & SAAS MÜHENDİSLİĞİ',
+    headline: 'Yüksek Hızlı Web & Bulut Platformları',
+    summary: 'SEO uyumlu, milisaniyelik tepki veren kurumsal siteler, SaaS ürünleri ve yönetim panelleri.',
+    speedScore: '99/100 Perf',
+    pipeline: [
+      { step: '01 / Keşif & UX', detail: 'Kullanıcı akışı ve wireframes', status: 'Tamamlandı' },
+      { step: '02 / Sistem Mimarisi', detail: 'API, veritabanı ve güvenlik', status: 'Aktif' },
+      { step: '03 / Arayüz & Kod', detail: 'Modüler, test edilebilir yapı', status: 'Sırada' },
+      { step: '04 / Yayına Alma', detail: 'Bulut dağıtımı ve izleme', status: 'Teslim' },
+    ],
+    chips: ['Next.js', 'TypeScript', 'REST / GraphQL', 'Cloud'],
+  },
+  mobile: {
+    tag: 'MOBİL UYGULAMA',
+    headline: 'iOS & Android İçin Akıcı Deneyimler',
+    summary: 'Tek kod tabanından mağaza standartlarına tam uyumlu, bildirimli ve çevrimdışı destekli uygulamalar.',
+    speedScore: '60 FPS Smooth',
+    pipeline: [
+      { step: '01 / Ürün Kurgusu', detail: 'Ekran akışı ve etkileşimler', status: 'Tamamlandı' },
+      { step: '02 / Çekirdek Servisler', detail: 'Auth, push ve veri senkronu', status: 'Aktif' },
+      { step: '03 / Cihaz Testleri', detail: 'Farklı ekran ve OS sürümleri', status: 'Sırada' },
+      { step: '04 / Store Yayını', detail: 'App Store & Google Play', status: 'Teslim' },
+    ],
+    chips: ['React Native', 'Expo', 'Push & Realtime', 'Offline Sync'],
+  },
+  custom: {
+    tag: 'ÖZEL YAZILIM & OTOMASYON',
+    headline: 'İşletmeye Özel ERP, CRM & Entegrasyonlar',
+    summary: 'Manuel iş yükünü azaltan, mevcut sistemlerinizle konuşan ve raporlama sunan özel yazılımlar.',
+    speedScore: 'Tam Entegre',
+    pipeline: [
+      { step: '01 / Süreç Analizi', detail: 'Darboğaz ve veri akışı tespiti', status: 'Tamamlandı' },
+      { step: '02 / İş Mantığı', detail: 'Yetki, stok, finans ve akışlar', status: 'Aktif' },
+      { step: '03 / Entegrasyon', detail: 'ERP, ödeme ve dış servisler', status: 'Sırada' },
+      { step: '04 / Eğitim & SLA', detail: 'Devir, dokümantasyon ve destek', status: 'Teslim' },
+    ],
+    chips: ['Özel Modüller', 'SQL / API', 'Otomasyon', 'Yedekleme'],
+  },
+};
+
 const Hero: React.FC = () => {
   const [count, setCount] = useState(0);
-  const [isLoaded, setIsLoaded] = useState(false);
-  
-  const containerRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLDivElement>(null);
-  const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [pillar, setPillar] = useState<PillarKey>('web');
+  const [copied, setCopied] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const loaderRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const orbRef = useRef<HTMLDivElement>(null);
+  const sloganWordsRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const metaRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const copyMail = () => {
+    navigator.clipboard?.writeText('info@slashdijital.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   useEffect(() => {
-    const tl = gsap.timeline();
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
 
-    const handleMove = (e: MouseEvent | TouchEvent) => {
-      const point = 'touches' in e ? e.touches[0] : e;
-      const x = point.clientX;
-      const y = point.clientY;
+      const onMove = (e: MouseEvent) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
 
-      gsap.to(cursorRef.current, {
-        x: x, y: y,
-        duration: 0.1, ease: "none"
-      });
-      
-      gsap.to(videoRef.current, {
-        x: (x - window.innerWidth / 2) * 0.04,
-        y: (y - window.innerHeight / 2) * 0.04,
-        duration: 1.5,
-        ease: "power2.out"
-      });
-    };
+        gsap.to(orbRef.current, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.7,
+          ease: 'power2.out',
+        });
 
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('touchmove', handleMove);
+        if (cardRef.current) {
+          gsap.to(cardRef.current, {
+            rotateY: nx * 4.5,
+            rotateX: -ny * 4.5,
+            transformPerspective: 1200,
+            duration: 0.65,
+            ease: 'power2.out',
+          });
+        }
+      };
 
-    tl.to({}, {
-      duration: 2.5,
-      onUpdate: function() { setCount(Math.round(this.progress() * 100)); },
-      ease: "expo.inOut"
-    });
+      window.addEventListener('mousemove', onMove);
 
-    tl.to(counterRef.current, { 
-      scale: 5, 
-      opacity: 0, 
-      duration: 1, 
-      ease: "expo.in",
-      display: "none" 
-    })
-    .call(() => setIsLoaded(true))
-    .fromTo(wordRefs.current, 
-      { y: 100, rotateX: -45, opacity: 0 },
-      { y: 0, rotateX: 0, opacity: 1, duration: 1.2, stagger: 0.08, ease: "expo.out" },
-      "-=0.5"
-    );
+      tl.to({}, {
+        duration: 1.05,
+        onUpdate: function () {
+          setCount(Math.round(this.progress() * 100));
+        },
+        ease: 'power3.inOut',
+      })
+        .to(loaderRef.current, {
+          yPercent: -100,
+          duration: 0.7,
+          ease: 'expo.inOut',
+        })
+        .set(loaderRef.current, { display: 'none' })
+        .fromTo(
+          sloganWordsRef.current,
+          { y: 42, opacity: 0, filter: 'blur(6px)' },
+          {
+            y: 0,
+            opacity: 1,
+            filter: 'blur(0px)',
+            duration: 0.8,
+            stagger: 0.06,
+            ease: 'power3.out',
+          },
+          '-=0.3'
+        )
+        .fromTo(
+          metaRefs.current,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: 'power2.out',
+          },
+          '-=0.5'
+        );
 
-    return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('touchmove', handleMove);
-    };
+      return () => {
+        window.removeEventListener('mousemove', onMove);
+      };
+    }, rootRef);
+
+    return () => ctx.revert();
   }, []);
 
-  return (
-    <div ref={containerRef} className="relative w-full h-screen bg-[#ffffff] text-[#050505] overflow-hidden font-sans">
-      
-      {/* 1. ARKA PLAN GÖRSELİ - Açık tema için daha parlak ve düşük opacity */}
-      <div 
-        ref={videoRef} 
-        className="absolute inset-0 z-0 flex items-center justify-center opacity-[0.05] lg:opacity-[0.1] scale-125"
-      >
-        <img 
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070" 
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full lg:w-[80%] lg:h-[80%] object-cover grayscale transition-opacity duration-1000"
-          style={{ opacity: isLoaded ? 1 : 0 }}
-        />
-        {/* Grain (Kumlanma) Katmanı - Açık zeminde daha belirgin olması için ayarlandı */}
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] pointer-events-none mix-blend-multiply" />
-      </div>
+  const current = PILLARS[pillar];
 
-      {/* 2. GLOW EFFECT - Mavi ama çok daha hafif ve beyazla uyumlu */}
-      <div 
-        ref={cursorRef} 
-        className="fixed w-[60vw] h-[60vw] lg:w-[35vw] lg:h-[35vw] rounded-full z-10 pointer-events-none blur-[80px] lg:blur-[130px] bg-blue-400/10 lg:bg-blue-200/30" 
-        style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }} 
+  return (
+    <section
+      ref={rootRef}
+      className="relative w-full min-h-screen bg-white text-slate-900 overflow-hidden font-sans flex flex-col justify-between pt-20 lg:pt-24 pb-7 selection:bg-blue-600 selection:text-white"
+    >
+      {/* YUMUŞAK AYDINLIK ZEMİN & DOKU */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            radial-gradient(ellipse 65% 45% at 78% 18%, rgba(59, 130, 246, 0.11), transparent 70%),
+            radial-gradient(ellipse 55% 45% at 15% 82%, rgba(6, 182, 212, 0.09), transparent 70%),
+            radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px)
+          `,
+          backgroundSize: '100% 100%, 100% 100%, 28px 28px',
+        }}
       />
 
- {/* 3. PRELOADER - Modern & Minimalist Edition */}
-      <div 
-        ref={counterRef} 
+      {/* GÖZ YORMAYAN HAFİF İMLEÇ IŞIĞI */}
+      <div
+        ref={orbRef}
+        className="hidden lg:block fixed w-[420px] h-[420px] rounded-full pointer-events-none z-0 blur-[120px] bg-sky-400/12"
+        style={{ left: 0, top: 0, transform: 'translate(-50%, -50%)' }}
+      />
+
+      {/* SADE & HIZLI PRELOADER */}
+      <div
+        ref={loaderRef}
         aria-hidden="true"
         data-nosnippet
-        className="fixed inset-0 z-[2000] bg-white flex flex-col items-center justify-center overflow-hidden"
+        className="fixed inset-0 z-[2000] bg-white flex flex-col justify-between p-7 lg:p-12 border-b border-slate-100"
       >
-        {/* Arka Planda Hareket Eden İnce İlerleme Çizgisi */}
-        <div 
-          className="absolute bottom-0 left-0 h-[2px] bg-blue-600 transition-all duration-300 ease-out"
-          style={{ width: `${count}%` }}
-        />
-
-        {/* Teknik Bilgi Detayı */}
-        <div className="absolute top-10 flex flex-col items-center gap-2">
-          <span data-text="System Initialization" className="text-[10px] font-black tracking-[0.6em] uppercase text-black/20 before:content-[attr(data-text)]" />
-          <div className="w-1 h-1 bg-blue-600 rounded-full animate-ping" />
+        <div className="flex items-center justify-between text-xs font-mono tracking-widest text-slate-400">
+          <span>SLASH DİJİTAL</span>
+          <span>YAZILIM &amp; DİJİTAL ÜRÜN</span>
         </div>
 
-        {/* Ana Sayıcı Alanı */}
-        <div className="relative flex items-center justify-center">
-          {/* Arka Planda Büyük Sönük Sayı (Estetik Amaçlı) */}
-          <span data-text={String(count)} className="absolute text-[40vw] font-black text-black/[0.02] select-none pointer-events-none translate-y-10 before:content-[attr(data-text)]" />
-          
-          <div className="relative flex items-baseline overflow-hidden h-[25vw] lg:h-[20vw]">
-             <span data-text={String(count)} className="text-[25vw] lg:text-[20vw] font-black tracking-tighter text-black tabular-nums leading-none before:content-[attr(data-text)]" />
-             <span data-text="%" className="text-[5vw] lg:text-[3vw] font-light text-blue-600 ml-2 mb-[4vw] before:content-[attr(data-text)]" />
+        <div className="my-auto flex flex-col items-center">
+          <div className="text-6xl sm:text-8xl font-black tracking-tighter text-slate-900 tabular-nums">
+            {count}
+            <span className="text-blue-600 text-2xl sm:text-4xl align-top ml-1">%</span>
+          </div>
+          <div className="w-44 h-1 bg-slate-100 rounded-full overflow-hidden mt-4">
+            <div
+              className="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 transition-all duration-150"
+              style={{ width: `${count}%` }}
+            />
           </div>
         </div>
 
-        {/* Alt Bilgi */}
-        <div className="absolute bottom-10 left-10 right-10 flex justify-between items-center text-black/30 font-mono text-[9px] uppercase tracking-[0.3em]">
-          <span data-text="© 2026 Slash Dijital" className="before:content-[attr(data-text)]" />
-          <div className="flex gap-4">
-            <span data-text="Loading Assets" className="before:content-[attr(data-text)]" />
-            <span data-text={`${count}%`} className="inline-block w-8 text-right text-black/60 font-bold before:content-[attr(data-text)]" />
+        <div className="text-[11px] font-mono text-slate-400 text-center">
+          Adana • Türkiye
+        </div>
+      </div>
+
+      {/* ANA SAHNE */}
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-6 lg:px-12 my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <h1 className="sr-only">
+          Slash Dijital – Yazılım Geliştirme, Web Platformları, Mobil Uygulamalar ve Özel Sistemler
+        </h1>
+
+        {/* SOL BÖLÜM: SLOGAN EFEKTİ, DEĞER ÖNERMESİ VE CTA */}
+        <div className="lg:col-span-7 flex flex-col items-start">
+          <div
+            ref={(el) => { metaRefs.current[0] = el; }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/80 border border-blue-200/70 text-blue-700 text-xs font-semibold mb-6"
+          >
+            <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <span>Özel Yazılım • Web • Mobil • Sistem Entegrasyonu</span>
+          </div>
+
+          {/* KADEMELİ ANİMASYONLU & GRADYAN VURGULU SLOGAN */}
+          <div className="text-4xl sm:text-6xl xl:text-[64px] font-black tracking-tight leading-[1.05] text-slate-900">
+            <span
+              ref={(el) => { sloganWordsRef.current[0] = el; }}
+              className="inline-block mr-3"
+            >
+              Kodla
+            </span>
+            <span
+              ref={(el) => { sloganWordsRef.current[1] = el; }}
+              className="inline-block mr-3"
+            >
+              sınırları
+            </span>
+            <span
+              ref={(el) => { sloganWordsRef.current[2] = el; }}
+              className="inline-block relative mr-3"
+            >
+              <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 animate-gradient-shift">
+                aş,
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute -inset-x-1 bottom-1 h-3 bg-blue-500/12 rounded-sm -z-0"
+              />
+            </span>
+            <span className="block mt-1 sm:mt-2">
+              <span
+                ref={(el) => { sloganWordsRef.current[3] = el; }}
+                className="inline-block mr-3"
+              >
+                fikri
+              </span>
+              <span
+                ref={(el) => { sloganWordsRef.current[4] = el; }}
+                className="inline-block mr-3"
+              >
+                gerçeğe
+              </span>
+              <span
+                ref={(el) => { sloganWordsRef.current[5] = el; }}
+                className="inline-block underline decoration-blue-600/35 decoration-4 underline-offset-8"
+              >
+                dönüştür.
+              </span>
+            </span>
+          </div>
+
+          {/* NE YAPIYORUZ AÇIKLAMASI */}
+          <div
+            ref={(el) => { metaRefs.current[1] = el; }}
+            className="mt-6 max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed"
+          >
+            İşletmenizin büyüme hızına ayak uyduran{' '}
+            <strong className="font-semibold text-slate-900">web platformları</strong>,{' '}
+            <strong className="font-semibold text-slate-900">mobil uygulamalar</strong> ve{' '}
+            <strong className="font-semibold text-slate-900">özel otomasyon sistemleri</strong>{' '}
+            üretiyoruz. Temiz mimari, şeffaf süreç ve zamanında teslimat.
+          </div>
+
+          {/* AKSİYON BUTONLARI */}
+          <div
+            ref={(el) => { metaRefs.current[2] = el; }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
+          >
+            <a
+              href="#iletisim"
+              className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-md shadow-slate-900/10 hover:bg-blue-600 transition-all duration-300"
+            >
+              <span>Projeni Başlat</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+
+            <a
+              href="#hizmetler"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white border border-slate-200 text-slate-800 text-sm font-semibold hover:border-blue-300 hover:bg-blue-50/40 transition-all duration-200"
+            >
+              <span>Çözümleri Keşfet</span>
+            </a>
+          </div>
+
+          {/* KISA GÜVEN METRİKLERİ */}
+          <div
+            ref={(el) => { metaRefs.current[3] = el; }}
+            className="mt-9 pt-6 border-t border-slate-200/80 w-full max-w-xl grid grid-cols-3 gap-6"
+          >
+            <div>
+              <p className="text-2xl font-black text-slate-900">Uçtan Uca</p>
+              <p className="text-xs text-slate-500 mt-0.5">Tasarım, Kod &amp; Yayın</p>
+            </div>
+            <div>
+              <p className="text-2xl font-black text-slate-900">Ölçeklenebilir</p>
+              <p className="text-xs text-slate-500 mt-0.5">Büyüyen Altyapı</p>
+            </div>
+            <div>
+              <p className="text-2xl font-black text-blue-600">Hızlı Dönüş</p>
+              <p className="text-xs text-slate-500 mt-0.5">Doğrudan İletişim</p>
+            </div>
+          </div>
+        </div>
+
+        {/* SAĞ BÖLÜM: CANLI SÜREÇ & MİMARİ KARTI */}
+        <div
+          ref={(el) => { metaRefs.current[4] = el; }}
+          className="lg:col-span-5 relative"
+        >
+          <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-blue-500/12 via-indigo-500/8 to-cyan-400/12 blur-2xl pointer-events-none" />
+
+          <div
+            ref={cardRef}
+            className="relative rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.1)] p-6 flex flex-col gap-5"
+          >
+            {/* Sekme Seçici */}
+            <div className="flex items-center justify-between gap-2 bg-slate-100/90 p-1 rounded-xl">
+              {(
+                [
+                  { id: 'web', label: 'Web & SaaS' },
+                  { id: 'mobile', label: 'Mobil' },
+                  { id: 'custom', label: 'Özel Yazılım' },
+                ] as { id: PillarKey; label: string }[]
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setPillar(item.id)}
+                  className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    pillar === item.id
+                      ? 'bg-white text-blue-600 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Başlık & Rozet */}
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-mono font-bold tracking-wider text-blue-600">
+                  {current.tag}
+                </p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  {current.headline}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
+                  {current.summary}
+                </p>
+              </div>
+              <span className="shrink-0 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-mono text-[11px] font-semibold">
+                {current.speedScore}
+              </span>
+            </div>
+
+            {/* 4 Adımlı Teslim Akışı */}
+            <div className="rounded-xl bg-slate-50/90 border border-slate-200/70 p-3.5 space-y-2.5">
+              {current.pipeline.map((row, i) => (
+                <div
+                  key={row.step}
+                  className="flex items-center justify-between gap-3 text-xs bg-white px-3 py-2 rounded-lg border border-slate-100"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-5 h-5 rounded-full bg-blue-600/10 text-blue-600 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    <div className="truncate">
+                      <span className="font-bold text-slate-800">{row.step}</span>
+                      <span className="text-slate-400 mx-1.5">•</span>
+                      <span className="text-slate-600">{row.detail}</span>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono font-semibold text-blue-600 shrink-0">
+                    {row.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Teknoloji Etiketleri & Teklif Bağlantısı */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap gap-1.5">
+                {current.chips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="#iletisim"
+                className="text-xs font-bold text-blue-600 hover:text-blue-700"
+              >
+                Teklif iste ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 4. GRID SYSTEM - Açık gri çizgiler */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-10">
-        <div className="grid grid-cols-6 lg:grid-cols-12 h-full w-full">
-          {[...Array(12)].map((_, i) => (
-            <div key={i} className={`border-r border-black/[0.05] h-full ${i >= 6 ? 'hidden lg:block' : ''}`} />
-          ))}
-        </div>
-      </div>
-
-      {/* 6. ANA BAŞLIK - Keskin siyah metinler */}
-      <div className="relative z-20 w-full h-full flex flex-col justify-center px-6 lg:px-30 pt-10">
-        {/* SEO: Ana başlık ekranda görünmez; görsel slogan aşağıdaki div'de aynen korunur */}
-        <h1 className="sr-only">Slash Dijital – Adana Yazılım Firması: Web, Mobil ve Özel Yazılım</h1>
-        <div className="flex flex-col text-[13vw] lg:text-[10vw] font-black  tracking-tighter leading-[0.9] lg:leading-[0.8]">
-          
-          <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-10">
-            <span ref={el => { wordRefs.current[0] = el; }} className="inline-block text-[#050505]">Dijitalde</span>
-            <div className="hidden lg:block h-[2px] flex-grow bg-black/10" />
-            <span ref={el => { wordRefs.current[1] = el; }} className="inline-block stroke-text opacity-30">ÖNE</span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mt-2 lg:mt-4 gap-4">
-            <span ref={el => { wordRefs.current[3] = el; }} className="inline-block text-[3vw] lg:text-[1.5vw] font-medium tracking-[0.4em] lg:tracking-[0.8em] text-black/40 uppercase">
-               Yarın için bugün
-            </span>
-            <span ref={el => { wordRefs.current[4] = el; }} className="inline-block self-end lg:self-auto text-[#050505]">
-               Çık
-            </span>
-          </div>
+      {/* ALT İLETİŞİM BARI */}
+      <div
+        ref={(el) => { metaRefs.current[5] = el; }}
+        className="relative z-10 w-full max-w-[1360px] mx-auto px-6 lg:px-12 mt-8 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600"
+      >
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="font-bold text-slate-900">Slash Dijital • Adana / Türkiye</span>
+          <button
+            type="button"
+            onClick={copyMail}
+            className="font-mono hover:text-blue-600 transition-colors cursor-pointer underline decoration-slate-300 underline-offset-4"
+          >
+            {copied ? '✓ info@slashdijital.com kopyalandı' : 'info@slashdijital.com'}
+          </button>
+          <a href="tel:+905000000000" className="font-mono hover:text-slate-900 transition-colors">
+            +90 (5XX) XXX XX XX
+          </a>
+          <a
+            href="https://wa.me/905000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-emerald-700 hover:text-emerald-600 transition-colors"
+          >
+            WhatsApp İletişim ↗
+          </a>
         </div>
 
-        {/* 7. ALT BİLGİLER */}
-        <div className="absolute bottom-10 left-6 right-6 lg:left-10 lg:right-10 flex flex-row justify-between items-end">
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-20">
-                <div className="flex flex-col gap-1 lg:gap-2">
-                    <span className="text-[7px] lg:text-[8px] tracking-widest text-black/30 uppercase font-bold">Konum</span>
-                    <span className="text-[10px] lg:text-xs font-mono text-black/60">Adana Yazılım Firması</span>
-                </div>
-            </div>
-
-            <div className="flex flex-col items-center gap-3">
-                <div className="w-[1px] h-12 lg:h-20 bg-gradient-to-b from-blue-600 to-transparent relative overflow-hidden">
-                    <div className="absolute top-0 w-full h-1/2 bg-blue-600 animate-scroll-line" />
-                </div>
-                <span className="text-[7px] lg:text-[8px] tracking-[0.4em] font-bold text-black/40 uppercase">Scroll</span>
-            </div>
-        </div>
-        {/* Hero'dan Services'e Geçiş Maskesi */}
-<div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-30" />
-
+        <a
+          href="#hizmetler"
+          className="text-[11px] font-semibold text-slate-400 hover:text-slate-800 transition-colors"
+        >
+          Aşağı in ↓
+        </a>
       </div>
 
       <style jsx>{`
-        .stroke-text { -webkit-text-stroke: 1px #050505; color: transparent; }
-        @media (min-width: 1024px) { .stroke-text { -webkit-text-stroke: 1.5px #050505; } }
-        
-        @keyframes scroll-line {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(200%); }
+        @keyframes gradientShift {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
         }
-        .animate-scroll-line {
-            animation: scroll-line 2.5s cubic-bezier(0.75, 0, 0.25, 1) infinite;
+        .animate-gradient-shift {
+          background-size: 200% 200%;
+          animation: gradientShift 5s ease infinite;
         }
       `}</style>
-    </div>
+    </section>
   );
 };
 
