@@ -15,9 +15,10 @@ const Hero: React.FC = () => {
   useEffect(() => {
     const tl = gsap.timeline();
 
-    const handleMove = (e: any) => {
-      const x = e.touches ? e.touches[0].clientX : e.clientX;
-      const y = e.touches ? e.touches[0].clientY : e.clientY;
+    const handleMove = (e: MouseEvent | TouchEvent) => {
+      const point = 'touches' in e ? e.touches[0] : e;
+      const x = point.clientX;
+      const y = point.clientY;
 
       gsap.to(cursorRef.current, {
         x: x, y: y,
@@ -71,7 +72,8 @@ const Hero: React.FC = () => {
       >
         <img 
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070" 
-          alt="Abstract Architecture"
+          alt=""
+          aria-hidden="true"
           className="w-full h-full lg:w-[80%] lg:h-[80%] object-cover grayscale transition-opacity duration-1000"
           style={{ opacity: isLoaded ? 1 : 0 }}
         />
@@ -89,6 +91,8 @@ const Hero: React.FC = () => {
  {/* 3. PRELOADER - Modern & Minimalist Edition */}
       <div 
         ref={counterRef} 
+        aria-hidden="true"
+        data-nosnippet
         className="fixed inset-0 z-[2000] bg-white flex flex-col items-center justify-center overflow-hidden"
       >
         {/* Arka Planda Hareket Eden İnce İlerleme Çizgisi */}
@@ -99,35 +103,27 @@ const Hero: React.FC = () => {
 
         {/* Teknik Bilgi Detayı */}
         <div className="absolute top-10 flex flex-col items-center gap-2">
-          <span className="text-[10px] font-black tracking-[0.6em] uppercase text-black/20">
-            System Initialization
-          </span>
+          <span data-text="System Initialization" className="text-[10px] font-black tracking-[0.6em] uppercase text-black/20 before:content-[attr(data-text)]" />
           <div className="w-1 h-1 bg-blue-600 rounded-full animate-ping" />
         </div>
 
         {/* Ana Sayıcı Alanı */}
         <div className="relative flex items-center justify-center">
           {/* Arka Planda Büyük Sönük Sayı (Estetik Amaçlı) */}
-          <span className="absolute text-[40vw] font-black text-black/[0.02] select-none pointer-events-none translate-y-10">
-            {count}
-          </span>
+          <span data-text={String(count)} className="absolute text-[40vw] font-black text-black/[0.02] select-none pointer-events-none translate-y-10 before:content-[attr(data-text)]" />
           
           <div className="relative flex items-baseline overflow-hidden h-[25vw] lg:h-[20vw]">
-             <span className="text-[25vw] lg:text-[20vw] font-black tracking-tighter text-black tabular-nums leading-none">
-                {count}
-             </span>
-             <span className="text-[5vw] lg:text-[3vw] font-light text-blue-600 ml-2 mb-[4vw]">
-                %
-             </span>
+             <span data-text={String(count)} className="text-[25vw] lg:text-[20vw] font-black tracking-tighter text-black tabular-nums leading-none before:content-[attr(data-text)]" />
+             <span data-text="%" className="text-[5vw] lg:text-[3vw] font-light text-blue-600 ml-2 mb-[4vw] before:content-[attr(data-text)]" />
           </div>
         </div>
 
         {/* Alt Bilgi */}
         <div className="absolute bottom-10 left-10 right-10 flex justify-between items-center text-black/30 font-mono text-[9px] uppercase tracking-[0.3em]">
-          <span>© 2026 Yazılım Ofisi</span>
+          <span data-text="© 2026 Slash Dijital" className="before:content-[attr(data-text)]" />
           <div className="flex gap-4">
-            <span>Loading Assets</span>
-            <span className="inline-block w-8 text-right text-black/60 font-bold">{count}%</span>
+            <span data-text="Loading Assets" className="before:content-[attr(data-text)]" />
+            <span data-text={`${count}%`} className="inline-block w-8 text-right text-black/60 font-bold before:content-[attr(data-text)]" />
           </div>
         </div>
       </div>
@@ -142,31 +138,33 @@ const Hero: React.FC = () => {
       </div>
 
       {/* 6. ANA BAŞLIK - Keskin siyah metinler */}
-      <main className="relative z-20 w-full h-full flex flex-col justify-center px-6 lg:px-30 pt-10">
-        <h1 className="flex flex-col text-[13vw] lg:text-[10vw] font-black  tracking-tighter leading-[0.9] lg:leading-[0.8]">
+      <div className="relative z-20 w-full h-full flex flex-col justify-center px-6 lg:px-30 pt-10">
+        {/* SEO: Ana başlık ekranda görünmez; görsel slogan aşağıdaki div'de aynen korunur */}
+        <h1 className="sr-only">Slash Dijital – Adana Yazılım Firması: Web, Mobil ve Özel Yazılım</h1>
+        <div className="flex flex-col text-[13vw] lg:text-[10vw] font-black  tracking-tighter leading-[0.9] lg:leading-[0.8]">
           
           <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-10">
-            <span ref={el => wordRefs.current[0] = el} className="inline-block text-[#050505]">Dijitalde</span>
+            <span ref={el => { wordRefs.current[0] = el; }} className="inline-block text-[#050505]">Dijitalde</span>
             <div className="hidden lg:block h-[2px] flex-grow bg-black/10" />
-            <span ref={el => wordRefs.current[1] = el} className="inline-block stroke-text opacity-30">ÖNE</span>
+            <span ref={el => { wordRefs.current[1] = el; }} className="inline-block stroke-text opacity-30">ÖNE</span>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between mt-2 lg:mt-4 gap-4">
-            <span ref={el => wordRefs.current[3] = el} className="inline-block text-[3vw] lg:text-[1.5vw] font-medium tracking-[0.4em] lg:tracking-[0.8em] text-black/40 uppercase">
+            <span ref={el => { wordRefs.current[3] = el; }} className="inline-block text-[3vw] lg:text-[1.5vw] font-medium tracking-[0.4em] lg:tracking-[0.8em] text-black/40 uppercase">
                Yarın için bugün
             </span>
-            <span ref={el => wordRefs.current[4] = el} className="inline-block self-end lg:self-auto text-[#050505]">
+            <span ref={el => { wordRefs.current[4] = el; }} className="inline-block self-end lg:self-auto text-[#050505]">
                Çık
             </span>
           </div>
-        </h1>
+        </div>
 
         {/* 7. ALT BİLGİLER */}
         <div className="absolute bottom-10 left-6 right-6 lg:left-10 lg:right-10 flex flex-row justify-between items-end">
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-20">
                 <div className="flex flex-col gap-1 lg:gap-2">
-                    <span className="text-[7px] lg:text-[8px] tracking-widest text-black/30 uppercase font-bold">Concept</span>
-                    <span className="text-[10px] lg:text-xs font-mono text-black/60">0024/26</span>
+                    <span className="text-[7px] lg:text-[8px] tracking-widest text-black/30 uppercase font-bold">Konum</span>
+                    <span className="text-[10px] lg:text-xs font-mono text-black/60">Adana Yazılım Firması</span>
                 </div>
             </div>
 
@@ -180,7 +178,7 @@ const Hero: React.FC = () => {
         {/* Hero'dan Services'e Geçiş Maskesi */}
 <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-30" />
 
-      </main>
+      </div>
 
       <style jsx>{`
         .stroke-text { -webkit-text-stroke: 1px #050505; color: transparent; }

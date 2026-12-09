@@ -47,6 +47,7 @@ const About: React.FC = () => {
 
   return (
     <section 
+      id="about"
       ref={sectionRef} 
       className="relative bg-[#ffffff] py-32 lg:py-20 px-6 lg:px-20 overflow-hidden border-t border-black/[0.03]"
     >
@@ -87,7 +88,7 @@ dijitali işinizin kalbine yerleştiren bir yazılım şirketiyiz.
             <div className="space-y-2">
               <h4 className="text-blue-600 font-mono text-[9px] tracking-[0.4em] uppercase font-bold">Est. 2024</h4>
               <p className="text-black/40 text-xs leading-relaxed uppercase tracking-widest font-medium">
-                Gaziantep merkezli, küresel odaklı bir vizyon.
+                Adana merkezli, küresel odaklı bir vizyon.
               </p>
             </div>
             
@@ -105,7 +106,7 @@ dijitali işinizin kalbine yerleştiren bir yazılım şirketiyiz.
         {/* 5. Alt Detay (Teknik Veri Görünümü - Light Version) */}
         <div className="mt-32 flex justify-between items-center border-t border-black/[0.05] pt-10 opacity-40">
           <div className="text-[9px] font-mono tracking-widest text-black uppercase font-medium">
-            Lat: 41.0082° N | Lon: 28.9784° E
+            Lat: 37.0000° N | Lon: 35.3213° E
           </div>
           <div className="hidden lg:block w-32 h-[1px] bg-black/10" />
           <div className="text-[9px] font-mono tracking-widest text-black uppercase italic font-medium">

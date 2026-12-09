@@ -13,12 +13,12 @@ const VideoShowcase: React.FC = () => {
               Motion Archive
             </span>
             <h2 className="text-3xl lg:text-5xl font-medium tracking-tighter text-black">
-              Dijital <span className="italic text-black/40">Stüdyo'26</span>
+              Dijital <span className="italic text-black/40">Stüdyo&apos;26</span>
             </h2>
           </div>
           <div className="hidden lg:block text-right">
             <p className="text-[10px] font-bold uppercase tracking-widest text-black/30 leading-relaxed">
-              Istanbul Based Studio <br /> Aesthetic Excellence
+              Adana Based Studio <br /> Aesthetic Excellence
             </p>
           </div>
         </div>

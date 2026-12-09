@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative bg-[#ffffff] py-32 lg:py-48 px-6 lg:px-20 overflow-hidden border-t border-black/[0.03]">
+    <section id="contact" ref={containerRef} className="relative bg-[#ffffff] py-32 lg:py-48 px-6 lg:px-20 overflow-hidden border-t border-black/[0.03]">
       
       {/* 1. ARKA PLAN AYDINLATMASI (Yumuşak Işıklar) */}
       <div className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-blue-50/50 blur-[150px] pointer-events-none" />
@@ -60,10 +60,10 @@ const Contact: React.FC = () => {
              <span className="text-black/30 text-[10px] font-bold tracking-[0.4em] uppercase block mb-8">İletişim</span>
            <Magnetic>
  <a 
-                href="mailto:hello@yazilim.ofisi" 
+                href="mailto:slashdijital@gmail.com" 
                 className="text-3xl lg:text-6xl font-medium tracking-tighter text-[#050505] group-hover:text-blue-600 transition-colors block break-words"
              >
-                merhaba@slashdijital.com
+                slashdijital@gmail.com
              </a>
            </Magnetic>
             
@@ -74,23 +74,21 @@ const Contact: React.FC = () => {
           <div className="bg-black/[0.02] border border-black/[0.05] p-10 lg:p-16 rounded-3xl backdrop-blur-md flex flex-col justify-between">
              <div className="space-y-8">
                 <div>
-                   <span className="text-black/30 text-[10px] font-bold tracking-[0.4em] uppercase block mb-4">Socials</span>
+                   <span className="text-black/30 text-[10px] font-bold tracking-[0.4em] uppercase block mb-4">Telefon</span>
                    <div className="flex flex-wrap gap-4">
-                      {['IG', 'BE', 'LI', 'TW'].map((s) => (
-                        <a key={s} href="#" className="text-black/60 hover:text-blue-600 font-bold transition-colors text-xs">{s}</a>
-                      ))}
+                      <a href="tel:+905075792765" className="text-black/60 hover:text-blue-600 font-bold transition-colors text-xs">+90 507 579 27 65</a>
                    </div>
                 </div>
                 <div>
                    <span className="text-black/30 text-[10px] font-bold tracking-[0.4em] uppercase block mb-4">Location</span>
                    <p className="text-black/70 text-sm tracking-widest leading-loose uppercase font-medium">
-                      Gaziantep, TR <br /> Future
+                      Adana, TR <br /> Future
                    </p>
                 </div>
              </div>
              <div className="mt-12 flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                <span className="text-[10px] text-black/40 font-bold tracking-widest uppercase">Akitf</span>
+                <span className="text-[10px] text-black/40 font-bold tracking-widest uppercase">Aktif</span>
              </div>
           </div>
 
@@ -99,7 +97,7 @@ const Contact: React.FC = () => {
         {/* Footer */}
         <div className="mt-32 pt-10 border-t border-black/[0.05] flex flex-col lg:flex-row justify-between items-center gap-6">
            <div className="text-2xl font-black tracking-tighter text-[#050505]">
-                    <Image src='/slash.png' alt='logo' width={200} height={200}/>
+                    <Image src='/slash.png' alt='Slash Dijital logosu' width={200} height={200}/>
            </div>
            <div className="text-[9px] font-bold tracking-[0.4em] text-black/20 uppercase">
              © 2026 Crafted by slashdijital.com

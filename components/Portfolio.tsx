@@ -8,18 +8,21 @@ const projects = [
     type: "Architecture / Web",
     year: "2024",
     image: "/2.png",
+    alt: "Slash Dijital tarafından geliştirilen şömine firması kurumsal web sitesinin dizüstü bilgisayarda görünümü",
   },
   {
     title: "Mobil Uygulamalar",
     type: "Branding / Identity",
     year: "2026",
     image: "/4.png",
+    alt: "Slash Dijital tarafından geliştirilen seyahat forumu mobil uygulamasının ekran görüntüleri",
   },
   {
     title: "Masaüstü Yazılımlar",
     type: "Development",
     year: "2025",
     image: "/3.png",
+    alt: "Slash Dijital tarafından geliştirilen stok ve satış raporlama masaüstü yazılımının ekran görüntüsü",
   }
 
 ];
@@ -46,7 +49,7 @@ const Portfolio: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative bg-white py-24 lg:py-60 overflow-hidden border-t border-black/[0.03]">
+    <section id="projects" className="relative bg-white py-24 lg:py-60 overflow-hidden border-t border-black/[0.03]">
       
       {/* MASAÜSTÜ FLOATING IMAGE (Sadece lg ekranlarda görünür) */}
       <div 
@@ -63,7 +66,7 @@ const Portfolio: React.FC = () => {
             key={proj.title}
             src={proj.image}
             className={`absolute inset-0 w-full h-full object-cover grayscale transition-opacity duration-500 ${activeImage === proj.image ? 'opacity-100' : 'opacity-0'}`}
-            alt="Preview"
+            alt={proj.alt}
           />
         ))}
       </div>
@@ -90,7 +93,7 @@ const Portfolio: React.FC = () => {
             >
               {/* MOBİL GÖRSEL (Sadece mobilde görünür) */}
               <div className="lg:hidden w-full aspect-video overflow-hidden rounded-lg mb-6">
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover grayscale" />
+                <img src={project.image} alt={project.alt} className="w-full h-full object-cover grayscale" />
               </div>
 
               <div className="flex flex-col lg:flex-row lg:items-center justify-between z-10 lg:group-hover:px-8 transition-all duration-500">

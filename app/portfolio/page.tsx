@@ -1,7 +1,8 @@
 'use client'
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import Image from 'next/image'; // Next.js Image componentini kullanıyoruz
+import Image from 'next/image';
+import Link from 'next/link'; // Next.js Image componentini kullanıyoruz
 
 const projects = [
   { 
@@ -93,7 +94,7 @@ export default function ProjectsPage() {
               <div className="relative w-full lg:w-48 aspect-[16/9] lg:aspect-square flex-shrink-0 rounded-md overflow-hidden bg-gray-700">
                 <Image 
                   src={project.img} 
-                  alt={project.title}
+                  alt={`${project.title} – ${project.category} projesi görseli`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -134,9 +135,9 @@ export default function ProjectsPage() {
         <h3 className="text-3xl lg:text-5xl font-bold tracking-tight mb-8">
           Hazır mısınız?
         </h3>
-        <a href="#" className="px-10 py-4 bg-white text-black rounded-full text-lg font-bold hover:bg-blue-600 hover:text-white transition-all duration-300">
+        <Link href="/#contact" className="px-10 py-4 bg-white text-black rounded-full text-lg font-bold hover:bg-blue-600 hover:text-white transition-all duration-300">
           Projenizi Konuşalım ↗
-        </a>
+        </Link>
       </section>
     </main>
   );

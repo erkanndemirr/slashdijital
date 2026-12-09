@@ -64,6 +64,7 @@ const Services: React.FC = () => {
 
   return (
     <section 
+      id="services"
       ref={containerRef} 
       className="bg-[#ffffff] py-24 lg:py-18 px-6 lg:px-16 text-[#050505] overflow-hidden"
     >

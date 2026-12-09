@@ -1,4 +1,4 @@
-'use client'
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/Hero";
 import Services from "@/components/Services";
@@ -7,6 +7,20 @@ import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
 import { Reveal } from "@/components/Reveal"; // Reveal bileşenini import ediyoruz
 import VideoShowcase from "@/components/VideoShowcase";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    locale: siteConfig.locale,
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [{ url: siteConfig.logo, alt: `${siteConfig.name} logosu` }],
+  },
+};
 
 export default function Home() {
   return (

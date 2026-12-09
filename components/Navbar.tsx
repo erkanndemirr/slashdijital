@@ -14,7 +14,7 @@ const Navbar: React.FC = () => {
     { name: "Anasayfa", path: "/" },
     { name: "Hizmetler", path: "#services" },
     { name: "Hakkımızda", path: "#about" },
-     { name: "Projeler", path: "#contact" },
+     { name: "Projeler", path: "#projects" },
        { name: "İletişim", path: "#contact" }
   ];
 
@@ -72,7 +72,7 @@ const Navbar: React.FC = () => {
             className="flex-1"
           >
             <div className={`font-black tracking-tighter cursor-pointer text-xl lg:text-2xl transition-colors duration-500 ${isScrolled ? 'text-black' : 'text-black'}`}>
-       <Image src='/slash.png' alt='logo' width={200} height={200}/>
+       <Image src='/slash.png' alt='Slash Dijital logosu' width={200} height={200}/>
             </div>
           </div>
 
@@ -149,17 +149,17 @@ const Navbar: React.FC = () => {
               <div className="nav-info-box hidden lg:flex flex-col gap-12 bg-black/[0.02] p-12 border border-black/5 rounded-3xl">
                 <div className="space-y-4">
                   <p className="text-blue-600 font-mono text-xs tracking-[0.5em] uppercase font-black italic">Contact Us</p>
-                  <p className="text-3xl text-black font-light tracking-tight hover:text-blue-600 transition-colors cursor-pointer">hello@yazilim.ofisi</p>
+                  <a href="mailto:slashdijital@gmail.com" className="block text-3xl text-black font-light tracking-tight hover:text-blue-600 transition-colors cursor-pointer">slashdijital@gmail.com</a>
                 </div>
                 <div className="h-[1px] w-full bg-black/5" />
                 <div className="flex gap-10">
                     <div className="space-y-2">
                         <p className="text-black/20 text-[10px] font-black uppercase tracking-widest">Office</p>
-                        <p className="text-black text-xs tracking-widest">GALATA / IST</p>
+                        <p className="text-black text-xs tracking-widest">ADANA / TR</p>
                     </div>
                     <div className="space-y-2">
-                        <p className="text-black/20 text-[10px] font-black uppercase tracking-widest">Social</p>
-                        <p className="text-black text-xs tracking-widest">INSTAGRAM</p>
+                        <p className="text-black/20 text-[10px] font-black uppercase tracking-widest">Telefon</p>
+                        <a href="tel:+905075792765" className="block text-black text-xs tracking-widest">+90 507 579 27 65</a>
                     </div>
                 </div>
               </div>
